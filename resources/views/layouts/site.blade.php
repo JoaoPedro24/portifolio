@@ -63,6 +63,7 @@
             <div class="flex flex-wrap items-center justify-between gap-4 text-sm">
                 <ul class="flex flex-wrap gap-5">
                     <li><a href="mailto:{{ $p['email'] }}" class="break-all hover:underline">{{ $p['email'] }}</a></li>
+                    <li><a href="{{ $p['linkedin'] }}" target="_blank" rel="noopener" class="hover:underline">LinkedIn</a></li>
                     <li><a href="{{ $p['github'] }}" target="_blank" rel="noopener" class="hover:underline">GitHub</a></li>
                 </ul>
                 <ul class="flex flex-wrap gap-5 text-[#9aa3b2]">

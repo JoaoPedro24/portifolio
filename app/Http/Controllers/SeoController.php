@@ -27,7 +27,7 @@ class SeoController extends Controller
         $p = config('portfolio');
         $projects = collect($p['work'])->map(fn (array $w) => "- [{$w['title']}]({$w['url']}): {$w['description']}")->implode("\n");
 
-        return response("# {$p['name']}\n\n> {$p['headline']}\n\n{$p['summary']}\n\n## Projetos profissionais\n\n{$projects}\n\n## Contato\n\n- E-mail: {$p['email']}\n- GitHub: {$p['github']}\n")
+        return response("# {$p['name']}\n\n> {$p['headline']}\n\n{$p['summary']}\n\n## Projetos profissionais\n\n{$projects}\n\n## Contato\n\n- E-mail: {$p['email']}\n- GitHub: {$p['github']}\n- LinkedIn: {$p['linkedin']}\n")
             ->header('Content-Type', 'text/plain; charset=UTF-8');
     }
 }

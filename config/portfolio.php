@@ -11,6 +11,7 @@ return [
     'summary' => 'Desenvolvo e mantenho aplicações web com Vue, Nuxt, Laravel e MySQL, da interface à integração com o servidor.',
     'email' => 'joaopkrodrigues@gmail.com',
     'github' => 'https://github.com/JoaoPedro24',
+    'linkedin' => 'https://www.linkedin.com/in/joao-pedro-keidy/',
 
     // Os três pilares exibidos em "Sobre".
     'pillars' => [

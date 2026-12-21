@@ -14,7 +14,7 @@
                     'description' => $p['headline'],
                     'url' => url('/'),
                     'email' => 'mailto:'.$p['email'],
-                    'sameAs' => [$p['github']],
+                    'sameAs' => [$p['github'], $p['linkedin']],
                     'alumniOf' => $p['education']['school'],
                     'knowsAbout' => ['PHP', 'Laravel', 'MySQL', 'Vue.js', 'Nuxt'],
                 ],
@@ -156,6 +156,10 @@
                     <p class="text-3xl leading-tight font-semibold">Tem um projeto ou uma vaga?</p>
                     <p class="mt-4 leading-relaxed text-muted">Me escreva pelo formulário ou direto no e-mail.</p>
                     <p class="mt-4"><a href="mailto:{{ $p['email'] }}" class="break-all text-highlight hover:underline">{{ $p['email'] }}</a></p>
+                    <div class="mt-5 flex flex-wrap gap-3">
+                        <a href="{{ $p['linkedin'] }}" target="_blank" rel="noopener" class="btn btn-ghost text-sm">LinkedIn ↗</a>
+                        <a href="{{ $p['github'] }}" target="_blank" rel="noopener" class="btn btn-ghost text-sm">GitHub ↗</a>
+                    </div>
                 </div>
                 <div id="contact-form" data-privacy="{{ route('privacy') }}">
                     <noscript>Ative o JavaScript para usar o formulário ou envie um e-mail.</noscript>
