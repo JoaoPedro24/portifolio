@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+.git
+vendor
+node_modules
+public/build
+public/hot
+database/*.sqlite*
+storage/logs/*.log
+storage/framework/views/*.php
+storage/framework/cache/data/*
+storage/framework/sessions/*
+bootstrap/cache/*.php
+.phpunit.result.cache
