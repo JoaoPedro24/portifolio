@@ -97,6 +97,7 @@
                         </div>
                         <div class="flex grow flex-col p-5">
                             <h3 class="text-lg font-semibold">{{ $project['title'] }}</h3>
+                            <p class="mt-1 font-mono text-xs text-highlight">{{ $project['context'] }}</p>
                             <p class="mt-2 grow text-sm leading-relaxed text-muted">{{ $project['description'] }}</p>
                             <p class="mt-4 text-xs text-muted">{{ implode(' · ', $project['stack']) }}</p>
                             <a href="{{ $project['url'] }}" target="_blank" rel="noopener" class="btn btn-ghost mt-4 text-sm">Visitar site<span class="sr-only">: {{ $project['title'] }}</span> ↗</a>

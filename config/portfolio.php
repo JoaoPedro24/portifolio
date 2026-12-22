@@ -63,7 +63,7 @@ return [
     'work' => [
         [
             'title' => 'Casa Bonita Móveis',
-            'context' => 'Projeto profissional',
+            'context' => 'Realizado na CentrionWeb',
             'description' => 'Site de móveis e decoração com catálogo de produtos, galeria de ambientes, blog, lista de desejos e área para arquitetos.',
             'stack' => ['Catálogo', 'Blog', 'Área restrita'],
             'url' => 'https://lojacasabonitamoveis.com.br/',
@@ -71,7 +71,7 @@ return [
         ],
         [
             'title' => 'Cozinharte',
-            'context' => 'Projeto profissional',
+            'context' => 'Realizado na CentrionWeb',
             'description' => 'Loja de eletros para cozinha com catálogo por categoria e marca, favoritos, carrinho, login e atendimento pelo WhatsApp.',
             'stack' => ['Loja virtual', 'Carrinho', 'WhatsApp'],
             'url' => 'https://www.cozinharteeletros.com.br/',
@@ -79,7 +79,7 @@ return [
         ],
         [
             'title' => 'Ecotransfer',
-            'context' => 'Projeto profissional',
+            'context' => 'Realizado na CentrionWeb',
             'description' => 'Site institucional de uma fabricante de apliques termocolantes, com apresentação de produtos por segmento, vídeos e contato.',
             'stack' => ['Institucional', 'Produtos', 'Contato'],
             'url' => 'https://www.ecotransfer.ind.br/',
