@@ -26,11 +26,11 @@ class StoreContactRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'required' => 'Preencha este campo.',
-            'accepted' => 'Marque a caixa para continuar.',
-            'email' => 'Informe um e-mail válido.',
-            'min' => 'Escreva pelo menos :min caracteres.',
-            'max' => 'Use no máximo :max caracteres.',
+            'required' => __('Preencha este campo.'),
+            'accepted' => __('Marque a caixa para continuar.'),
+            'email' => __('Informe um e-mail válido.'),
+            'min' => __('Escreva pelo menos :min caracteres.'),
+            'max' => __('Use no máximo :max caracteres.'),
         ];
     }
 }

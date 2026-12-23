@@ -2,7 +2,11 @@
 import { reactive, ref } from 'vue';
 import ToastMessage from './ToastMessage.vue';
 
-defineProps({ privacyUrl: { type: String, required: true } });
+const props = defineProps({
+    privacyUrl: { type: String, required: true },
+    action: { type: String, required: true },
+    labels: { type: Object, required: true },
+});
 
 const empty = () => ({ name: '', email: '', message: '', consent: false, website: '' });
 
@@ -13,8 +17,8 @@ const feedbackType = ref('success');
 const sending = ref(false);
 
 const fields = [
-    { key: 'name', label: 'Nome', type: 'text', autocomplete: 'name' },
-    { key: 'email', label: 'E-mail', type: 'email', autocomplete: 'email' },
+    { key: 'name', label: props.labels.name, type: 'text', autocomplete: 'name' },
+    { key: 'email', label: props.labels.email, type: 'email', autocomplete: 'email' },
 ];
 
 async function submit() {
@@ -24,7 +28,7 @@ async function submit() {
     feedbackType.value = 'error';
 
     try {
-        const response = await fetch('/contato', {
+        const response = await fetch(props.action, {
             method: 'POST',
             headers: {
                 Accept: 'application/json',
@@ -42,12 +46,12 @@ async function submit() {
         } else if (response.status === 422) {
             errors.value = data.errors;
         } else if (response.status === 429) {
-            feedback.value = 'Muitas tentativas. Aguarde um minuto e tente de novo.';
+            feedback.value = props.labels.tooMany;
         } else {
             throw new Error(data.message);
         }
     } catch {
-        feedback.value = 'Não foi possível enviar. Recarregue a página ou use o e-mail da seção de contato.';
+        feedback.value = props.labels.failed;
     } finally {
         sending.value = false;
     }
@@ -70,7 +74,7 @@ async function submit() {
         </div>
 
         <div>
-            <label for="message" class="mb-1 block text-sm">Mensagem</label>
+            <label for="message" class="mb-1 block text-sm">{{ labels.message }}</label>
             <textarea
                 id="message"
                 v-model="form.message"
@@ -85,8 +89,8 @@ async function submit() {
             <label class="flex items-start gap-3 text-sm text-muted">
                 <input v-model="form.consent" type="checkbox" :aria-invalid="!!errors.consent" class="mt-1 size-4 accent-[#f2a93b]" />
                 <span>
-                    Concordo com o uso dos meus dados para responder este contato, conforme a
-                    <a :href="privacyUrl" target="_blank" class="text-highlight underline">Política de Privacidade</a>.
+                    {{ labels.consent }}
+                    <a :href="privacyUrl" target="_blank" class="text-highlight underline">{{ labels.privacy }}</a>.
                 </span>
             </label>
             <p v-if="errors.consent" class="mt-1 text-sm text-red-400">{{ errors.consent[0] }}</p>
@@ -96,10 +100,10 @@ async function submit() {
 
         <button type="submit" :disabled="sending" :aria-busy="sending" class="btn btn-primary relative w-full overflow-hidden sm:w-auto">
             <span v-if="sending" class="progress" aria-hidden="true"></span>
-            <span :class="{ invisible: sending }">Enviar mensagem</span>
+            <span :class="{ invisible: sending }">{{ labels.send }}</span>
             <span v-if="sending" class="loader" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span v-if="sending" class="sr-only">Enviando…</span>
+            <span v-if="sending" class="sr-only">{{ labels.sending }}</span>
         </button>
-        <ToastMessage :message="feedback" :type="feedbackType" @close="feedback = ''" />
+        <ToastMessage :message="feedback" :type="feedbackType" :labels="labels" @close="feedback = ''" />
     </form>
 </template>

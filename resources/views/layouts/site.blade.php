@@ -2,10 +2,16 @@
     $p = config('portfolio');
     $title = trim($__env->yieldContent('title')) ?: $p['name'].' · '.$p['role'];
     $description = trim($__env->yieldContent('description')) ?: $p['headline'];
-    $links = ['sobre' => 'Sobre', 'projetos' => 'Projetos', 'habilidades' => 'Habilidades', 'contato' => 'Contato'];
+    $links = ['sobre' => __('Sobre'), 'projetos' => __('Projetos'), 'habilidades' => __('Habilidades'), 'contato' => __('Contato')];
+
+    // Idioma atual e a mesma página no outro idioma.
+    $english = app()->getLocale() === 'en';
+    $prefix = $english ? 'en.' : '';
+    $page = preg_replace('/^en\./', '', Route::currentRouteName() ?? 'home');
+    $urls = ['pt-BR' => route($page), 'en' => route('en.'.$page)];
 @endphp
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="{{ $english ? 'en' : 'pt-BR' }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,7 +21,10 @@
     <link rel="canonical" href="{{ url()->current() }}">
     <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
     <meta property="og:type" content="website">
-    <meta property="og:locale" content="pt_BR">
+    <meta property="og:locale" content="{{ $english ? 'en_US' : 'pt_BR' }}">
+    @foreach ($urls as $lang => $url)
+        <link rel="alternate" hreflang="{{ $lang }}" href="{{ $url }}">
+    @endforeach
     <meta property="og:url" content="{{ url()->current() }}">
     <meta property="og:title" content="{{ $title }}">
     <meta property="og:description" content="{{ $description }}">
@@ -35,19 +44,20 @@
     @stack('head')
 </head>
 <body class="bg-ink font-sans text-paper antialiased">
-    <a href="#conteudo" class="sr-only z-50 rounded-lg bg-accent px-4 py-2 font-semibold text-[#0e1116] focus:not-sr-only focus:fixed focus:top-3 focus:left-3">Pular para o conteúdo</a>
+    <a href="#conteudo" class="sr-only z-50 rounded-lg bg-accent px-4 py-2 font-semibold text-[#0e1116] focus:not-sr-only focus:fixed focus:top-3 focus:left-3">{{ __('Pular para o conteúdo') }}</a>
 
     <header id="navbar" class="navbar fixed inset-x-0 top-0 z-40 border-b border-line bg-ink/90 backdrop-blur">
         <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-3">
-            <a href="{{ route('home') }}" class="font-mono text-lg font-semibold text-highlight" aria-label="Página inicial">&lt;JP /&gt;</a>
+            <a href="{{ route($prefix.'home') }}" class="font-mono text-lg font-semibold text-highlight" aria-label="{{ __('Página inicial') }}">&lt;JP /&gt;</a>
             <div class="flex items-center gap-2 md:order-3">
-                <button type="button" id="theme-toggle" class="btn btn-ghost px-3 py-2 text-sm">Tema</button>
+                <a href="{{ $urls[$english ? 'pt-BR' : 'en'] }}" class="btn btn-ghost px-3 py-2 text-sm" lang="{{ $english ? 'pt-BR' : 'en' }}" hreflang="{{ $english ? 'pt-BR' : 'en' }}" aria-label="{{ $english ? 'PT: ver em português' : 'EN: view in English' }}">{{ $english ? 'PT' : 'EN' }}</a>
+                <button type="button" id="theme-toggle" class="btn btn-ghost px-3 py-2 text-sm" data-light="{{ __('Escuro') }}" data-dark="{{ __('Claro') }}">{{ __('Tema') }}</button>
                 <button type="button" id="menu-toggle" class="btn btn-ghost px-3 py-2 text-sm md:hidden" aria-controls="menu" aria-expanded="false">☰<span class="sr-only"> Menu</span></button>
             </div>
-            <nav id="menu" aria-label="Principal" class="menu w-full md:order-2 md:w-auto">
+            <nav id="menu" aria-label="{{ __('Principal') }}" class="menu w-full md:order-2 md:w-auto">
                 <ul class="flex flex-col gap-1 md:flex-row md:gap-6">
                     @foreach ($links as $id => $label)
-                        <li><a href="{{ route('home') }}#{{ $id }}" data-section="{{ $id }}" class="nav-link block py-2 text-sm text-muted hover:text-paper">{{ $label }}</a></li>
+                        <li><a href="{{ route($prefix.'home') }}#{{ $id }}" data-section="{{ $id }}" class="nav-link block py-2 text-sm text-muted hover:text-paper">{{ $label }}</a></li>
                     @endforeach
                 </ul>
             </nav>
@@ -67,13 +77,13 @@
                     <li><a href="{{ $p['github'] }}" target="_blank" rel="noopener" class="hover:underline">GitHub</a></li>
                 </ul>
                 <ul class="flex flex-wrap gap-5 text-[#9aa3b2]">
-                    <li><a href="{{ route('privacy') }}" class="hover:underline">Política de Privacidade</a></li>
-                    <li><a href="{{ route('cookies') }}" class="hover:underline">Política de Cookies</a></li>
-                    <li><a href="{{ route('terms') }}" class="hover:underline">Termos de Uso</a></li>
+                    <li><a href="{{ route($prefix.'privacy') }}" class="hover:underline">{{ __('Política de Privacidade') }}</a></li>
+                    <li><a href="{{ route($prefix.'cookies') }}" class="hover:underline">{{ __('Política de Cookies') }}</a></li>
+                    <li><a href="{{ route($prefix.'terms') }}" class="hover:underline">{{ __('Termos de Uso') }}</a></li>
                 </ul>
             </div>
             <p class="mt-10 text-[clamp(2.5rem,10vw,7.5rem)] leading-none font-semibold tracking-tight" aria-hidden="true">João Pedro<span class="text-[#f2a93b]">.</span></p>
-            <p class="mt-6 text-sm text-[#9aa3b2]">© {{ date('Y') }} {{ $p['name'] }} · Feito com Laravel e Vue.js</p>
+            <p class="mt-6 text-sm text-[#9aa3b2]">© {{ date('Y') }} {{ $p['name'] }} · {{ __('Feito com Laravel e Vue.js') }}</p>
         </div>
     </footer>
 </body>

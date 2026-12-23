@@ -6,6 +6,7 @@ const DURATION = 8000;
 const props = defineProps({
     message: { type: String, default: '' },
     type: { type: String, default: 'success' },
+    labels: { type: Object, required: true },
 });
 const emit = defineEmits(['close']);
 
@@ -48,10 +49,10 @@ onBeforeUnmount(() => clearTimeout(timer));
                         {{ type === 'success' ? '✓' : '!' }}
                     </span>
                     <div class="grow">
-                        <p class="text-lg font-semibold">{{ type === 'success' ? 'Mensagem enviada!' : 'Algo deu errado' }}</p>
+                        <p class="text-lg font-semibold">{{ type === 'success' ? labels.successTitle : labels.errorTitle }}</p>
                         <p>{{ message }}</p>
                     </div>
-                    <button type="button" class="cursor-pointer self-start text-xl leading-none" aria-label="Fechar aviso" @click="emit('close')">✕</button>
+                    <button type="button" class="cursor-pointer self-start text-xl leading-none" :aria-label="labels.close" @click="emit('close')">✕</button>
                     <span
                         v-if="type === 'success'"
                         aria-hidden="true"

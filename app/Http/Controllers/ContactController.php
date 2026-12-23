@@ -26,6 +26,6 @@ class ContactController extends Controller
             Mail::to(config('portfolio.email'))->queue(new ContactReceived($message));
         }
 
-        return response()->json(['message' => 'Obrigado pelo contato! Vou responder em breve.'], 201);
+        return response()->json(['message' => __('Obrigado pelo contato! Vou responder em breve.')], 201);
     }
 }

@@ -8,7 +8,7 @@ class SeoController extends Controller
 {
     public function sitemap(): Response
     {
-        $urls = collect(['home', 'privacy', 'cookies', 'terms'])
+        $urls = collect(['home', 'privacy', 'cookies', 'terms', 'en.home', 'en.privacy', 'en.cookies', 'en.terms'])
             ->map(fn (string $name) => '<url><loc>'.e(route($name)).'</loc></url>')
             ->implode('');
 

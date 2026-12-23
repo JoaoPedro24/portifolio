@@ -24,6 +24,8 @@ class ContactTest extends TestCase
             ->assertOk()
             ->assertSee(config('portfolio.name'))
             ->assertSee(config('portfolio.summary'))
+            ->assertSee('<html lang="pt-BR">', false)
+            ->assertSee('Visitar site')
             ->assertSee('application/ld+json', false)
             ->assertHeader('X-Frame-Options', 'DENY');
     }
@@ -71,6 +73,25 @@ class ContactTest extends TestCase
 
         $this->assertDatabaseCount('contact_messages', 0);
         Mail::assertQueued(ContactReceived::class);
+    }
+
+    public function test_english_version_is_translated(): void
+    {
+        $this->withoutVite()->get('/en')
+            ->assertOk()
+            ->assertSee('<html lang="en">', false)
+            ->assertSee('Full Stack Developer')
+            ->assertSee('Built at CentrionWeb')
+            ->assertSee('https://www.ecotransfer.ind.br/', false)
+            ->assertDontSee('Visitar site');
+
+        foreach (['/en/privacy-policy', '/en/cookie-policy', '/en/terms-of-use'] as $url) {
+            $this->withoutVite()->get($url)->assertOk();
+        }
+
+        $this->postJson('/en/contact', [])
+            ->assertUnprocessable()
+            ->assertJsonPath('errors.name.0', 'Please fill in this field.');
     }
 
     public function test_contact_is_rate_limited(): void

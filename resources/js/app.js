@@ -4,7 +4,9 @@ import ContactForm from './components/ContactForm.vue';
 const form = document.getElementById('contact-form');
 
 if (form) {
-    createApp(ContactForm, { privacyUrl: form.dataset.privacy }).mount(form);
+    const { privacy, action, labels } = form.dataset;
+
+    createApp(ContactForm, { privacyUrl: privacy, action, labels: JSON.parse(labels) }).mount(form);
 }
 
 const root = document.documentElement;
@@ -14,7 +16,7 @@ const menu = document.getElementById('menu');
 const themeButton = document.getElementById('theme-toggle');
 
 // Tema claro/escuro
-const labelTheme = () => (themeButton.textContent = root.classList.contains('light') ? '☾ Escuro' : '☀ Claro');
+const labelTheme = () => (themeButton.textContent = root.classList.contains('light') ? `☾ ${themeButton.dataset.light}` : `☀ ${themeButton.dataset.dark}`);
 themeButton.addEventListener('click', () => {
     const light = root.classList.toggle('light');
 

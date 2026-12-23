@@ -17,6 +17,11 @@ Acesse http://localhost:8000.
 
 Textos, habilidades e projetos ficam em `config/portfolio.php`.
 
+## Idiomas
+
+Português em `/` e inglês em `/en`. Os textos em inglês ficam em `config/portfolio_en.php`,
+`lang/en.json` e `resources/views/legal/en`. Ao mudar um projeto, atualize os dois arquivos de conteúdo.
+
 ## Formulário de contato
 
 A mensagem é validada, salva na tabela `contact_messages` e o e-mail entra na fila.
