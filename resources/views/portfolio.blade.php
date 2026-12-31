@@ -53,7 +53,8 @@
 
     <div class="marquee border-y border-line bg-panel py-4" aria-hidden="true">
         <div class="marquee-track">
-            @foreach ([1, 2] as $copy)
+            {{-- Número par de cópias (a animação anda metade) e metade mais larga que qualquer tela. --}}
+            @foreach (range(1, 6) as $copy)
                 <ul class="marquee-list">
                     @foreach (['PHP', 'Laravel', 'MySQL', 'Vue.js', 'Nuxt', 'TypeScript', 'Tailwind CSS', 'Docker', 'Linux', 'Git', 'PHPUnit', 'PostgreSQL'] as $tech)
                         <li class="font-mono text-sm text-muted">{{ $tech }}</li>

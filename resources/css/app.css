@@ -253,7 +253,7 @@ body {
     }
 
     .marquee-track {
-        animation: scroll-left 30s linear infinite;
+        animation: scroll-left 90s linear infinite;
     }
 
     .progress {
